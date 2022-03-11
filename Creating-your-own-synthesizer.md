@@ -1,5 +1,5 @@
 Koryphaios allows you to create your own synthesizers to expand the sonic palette of your compositions.  
-You will need a basic knowledge of the javascript syntax and of the [WebAudioAPI](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API).
+You will need a basic knowledge of the javascript syntax and the [Web Audio API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API).
 
 For this, open the controller interface in the web browser and take a look at the 'plugin scripting' section. Multiple text editors are available for customizing different part of the application. Let's focus on the 'synthesizers' editor.
 
@@ -34,7 +34,7 @@ You will then be able to control this parameter provided that, in the mapping yo
 
 ### Making your parameter compatible with enveloppes
 
-By default your new parameters will not be controllable by enveloppes (e.g. output of a `function` slot in _bach_). This is because when Koryphaios receives such information, it will create an instance of an `Enveloppe` object and this object must be connected to an `AudioParam` (cf. [the _WebAudio_ API documentation](https://developer.mozilla.org/en-US/docs/Web/API/AudioParam)). However you newly created `set` function is not considered an `AudioParam`.  
+By default your new parameters will not be controllable by enveloppes (e.g. output of a `function` slot in _bach_). This is because when Koryphaios receives such information, it will create an instance of an `Enveloppe` object and this object must be connected to an `AudioParam` (cf. [the _Web Audio_ API documentation](https://developer.mozilla.org/en-US/docs/Web/API/AudioParam)). However you newly created `set` function is not considered an `AudioParam`.  
 To solve this you will need to create a function with the following syntax and that returns an `AudioParam` related to `myParameterName` : 
 
 ```
