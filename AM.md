@@ -1,6 +1,6 @@
 ![SimpleOsc](img/default_synths/am_schema.png)
 
-An AM synth.
+An AM synth. Can be summoned by the name `am`.
 
 ## Parameters 
 

@@ -64,3 +64,5 @@ Open your web browser to the page [http://localhost:8000/](http://localhost:8000
 Once you're ready, press the *play* button in the Max patch to start playback of your composition.  
 
 You should be hearing sound :)
+
+Assuming you have launched a local network, the web page is also available on every devices connected to the network. This allows you to play your music over multiple devices.

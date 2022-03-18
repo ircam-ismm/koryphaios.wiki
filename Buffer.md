@@ -1,6 +1,6 @@
 ![SimpleOsc](img/default_synths/buffer_schema.png)
 
-This synth lets you play an audio buffer.   
+This synth lets you play an audio buffer. Can be summoned by the name `buffer`.   
 The soundfile must be stored in the directory `path_to_koryphaios/soundbank/`.
 
 ## Parameters 

@@ -1,6 +1,6 @@
 ![SimpleOsc](img/default_synths/osc_schema.png)
 
-A simple synth with just an oscillator.
+A simple synth with just an oscillator. Can be summoned by the name `osc`.
 
 ## Parameters 
 

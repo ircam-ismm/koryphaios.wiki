@@ -4,7 +4,7 @@ You will need a basic knowledge of the javascript syntax and the [Web Audio API]
 For this, open the controller interface in the web browser and take a look at the 'plugin scripting' section. Multiple text editors are available for customizing different part of the application. Let's focus on the 'synthesizers' editor.
 
 Create a new synthesizer by entering the name of your choice in the field above the editor and pressing `ctrl/cmd + s`.  
-A code template should have appeared in the text editor. This template corresponds to the 'sine' synthesizer available by default in the application.    
+A code template should have appeared in the text editor. This template corresponds to the 'osc' synthesizer available by default in the application.    
 
 <figure>
     <img align="center" width="400" alt="template" src="img/synth_scripting/template.png">

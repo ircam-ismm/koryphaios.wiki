@@ -1,6 +1,6 @@
 ![SimpleOsc](img/default_synths/fm_schema.png)
 
-A FM synth. 
+A FM synth. Can be summoned by the name `fm`.
 
 ## Parameters 
 
