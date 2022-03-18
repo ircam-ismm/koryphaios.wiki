@@ -2,6 +2,7 @@
 
 - [Installation](Installation)
 - [First Example](First-example)
+- [Dispatching notes to devices](dispatch_strategies)
 - [The controller interface](The-controller-interface)
 - Default synthesizers
    - [Osc](Osc)
