@@ -69,3 +69,8 @@ Once you're ready, press the *play* button in the Max patch to start playback of
 You should be hearing sound :)
 
 Assuming you have launched a local network, the web page is also available on every devices connected to the network. This allows you to play your music over multiple devices.
+
+# More example
+
+You can find more advanced example patches developed by composer [Luciano Leite Barbosa](https://www.lucianoleitebarbosa.com/) in the `max/examples/` directory.   
+Feel free to add pages to this wiki detailing your own examples

@@ -68,6 +68,7 @@ This is only available in the browser interface. This simply logs any incoming c
     <figcaption align = "center"><i>Concert mode controls in the browser (top) and in Max/MSP (bottom)</i></figcaption>
 </figure>
 
+
 Koryphaios provides a "concert mode" that can be activated in concert situation that provides a series of interfaces that guide the public through the performance.  
 By default, concert mode is not activated and connecting to Koryphaios will bring you automatically to the _performance_ screen on which sound can be played.  
 Activating concert mode with the toggle button will allow you to move connected devices between different states/screens : 
@@ -78,3 +79,8 @@ Activating concert mode with the toggle button will allow you to move connected 
 - `performance`: This is the main performance screen in which participants' devices will receive notes from the server and play them.
 - `end`: This serves as an ending screen, thanking the participants.
 - `playground`: This screen allows you to play freely with Koryphaios' default synths (useful during working/composing sessions).
+
+
+### Changing composer and piece name
+
+The web browser interface for participants in concert mode will display composer and piece name. You can modify it in the `config/application.json` file.

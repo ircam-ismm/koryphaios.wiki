@@ -15,10 +15,10 @@ You can switch between different strategies by two means :
 For the moment _Koryphaios_ includes 3 default strategies.
 
 #### sendAll
-This is the most basic strategy. It sends all received data to every connected device.
+This is the most basic strategy. It sends all received notes to every connected device.
 
 #### randomSpread
-When the server receives a chord of `n` notes, it will separated all connected devices into `n` random groups of roughly the same size. Each group will receive and play a single note of the chord
+When the server receives a chord of `n` notes, it will divide all connected devices into `n` random groups of roughly the same size. Each group will receive and play a single note of the chord
 
 #### randomPoint
 This will select a single random device and send the full chord to it.
