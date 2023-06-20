@@ -47,6 +47,131 @@ To send an array of notes `myNotesArray` to `player` you need the following synt
 
 Even if you send a single note to a player it should be encapsulated in an `Array`.
 
+## Using specific hash ids for dispatching data
+
+When connecting to _Koryphaios_, you have the possibility to add a specific group ID to your client by using a `#` in the URL.
+This ID will be accessible as the `hash` parameter in the `player`'s `SharedState` when coding your dispatch strategy. 
+
+For example if you connect to _Koryphaios_ using the following URL `10.10.0.1/#hello`, the corresponding `player`'s hash value will be set to `hello` which you can access with the command `playerState.get('hash')`.
+
+
+## Example : routing low frequencies to specific devices.
+
+In this example we will create a new dispatch strategy that routes notes with frequencies lower than 200Hz to specific devices. This could prove useful if you want to route those notes to devices connected to better speakers than those found on most of your audience's smartphones.
+
+Start by opening the Koryphaios controller in your web browser [127.0.0.1:8000/controller](127.0.0.1:8000/controller).
+Let's focus on the 'dispatch strategies' section and create a new script named 'low-freqs'.
+
+<figure>
+    <img align="center" width="400" alt="template" src="img/dispatch_strategies/low-freqs-1.png">
+</figure>
+
+We will start by filtering our `notes` array so that we separate low frequency notes and high frequency notes. This can be done with the `filter` function in javascript.
+
+```
+// script low-freqs
+function getDispatchStrategy() {
+  return (players, notes, syncTime) => {
+    const lowFreq = notes.filter(note => note.frequency <= 200);
+    const highFreq = notes.filter(note => note.frequency > 200); 
+
+  }
+}
+```
+
+Then we will iterate over our `players` array and send low frequency notes to players with the `lowfreqs` hash and high frequency notes to all the other players.
+
+```
+// script low-freqs
+function getDispatchStrategy() {
+  return (players, notes, syncTime) => {
+    const lowFreqNotes = notes.filter(note => note.frequency <= 200);
+    const highFreqNotes = notes.filter(note => note.frequency > 200); 
+    
+    players.forEach(playerState => {
+    	const hash = playerState.get('hash');
+    	if (hash === 'lowfreqs') {
+    		playerState.set({ notes: lowFreqNotes, startSyncTime: syncTime });
+    	} else {
+    		playerState.set({ notes: highFreqNotes, startSyncTime: syncTime });
+    	}
+    });
+  }
+}
+```
+
+This should suffice. Now open two pages in your browser, one with the URL [127.0.0.1:8000](127.0.0.1:8000) and another with the URL [127.0.0.1:8000/#lowfreqs](127.0.0.1:8000/#lowfreqs). Don't forget to switch to the `low-freqs` dispatch strategy in your controller. You should notice that low notes are sent to the latter client while higher notes are sent to the former.
+
+## Example : using bach's slots to route specific notes
+
+The same sort of strategy introduced in the previous example can be used for many other cases. Let's do another example where we will use a bach slot containing a label that can be used to route notes to specific clients depending on the label.
+
+Open the `get_started.maxpat` patch in the max/examples folder to have a basic working _Koryphaios_ patch. Create two notes on the `bach.roll`. Then click on the first note and open the 9th slot (shift + 9).
+
+<figure>
+    <img align="center" width="400" alt="template" src="img/dispatch_strategies/group-1.png">
+</figure>
+ 
+Let's first configure this slot to accept text data. Press `cmd/ctrl+i` to open the slot inspector and change its name to 'label' and its type to 'text'.
+
+Then we will configure _Koryphaios_' mapping to collect the data from the 9th slot and send it to _Koryphaios_ with the 'label' key in the note dictionary.
+To do this, send the following messages to the `kp.to_soundworks` bpatcher : 
+
+```
+playkeys cents breakpoints velocity duration [slot 1] [slot 9]
+dictkeys frequency detune velocity duration envelope label
+```
+
+<figure>
+    <img align="center" width="600" alt="template" src="img/dispatch_strategies/group-2.png">
+</figure>
+
+Enter 'a' in your first note's 9th slot, and 'b' in your second note's 9th slot.
+
+Now when playing the notes, its dictionary sent to the server should contain a 'label' key and the text contained in the 9th slot as the value attached to that key. We now just need to create a new dispatch strategy that will dispatch notes with the 'a' label to players with the 'a' hash and notes with the 'b' label to players with the 'b' hash.
+
+Open the controller and create a new dispatch strategy named 'groups'.
+Let's filter the notes depending on their label. Don't forget the notes without labels.
+
+```
+// script groups
+function getDispatchStrategy() {
+  return (players, notes, syncTime) => {
+    const groupa = notes.filter(note => note.label === 'a');
+    const groupb = notes.filter(note => note.label === 'b');
+    const noGroup = notes.filter(note => note.label !== 'a' && note.label !== 'b');
+    
+  }
+}
+```
+
+Then send notes from the first group to player with the 'a' hash, notes from the second group to player with the 'b' hash and leftover notes to the other players :
+
+```
+// script groups
+function getDispatchStrategy() {
+  return (players, notes, syncTime) => {
+    const groupa = notes.filter(note => note.label === 'a');
+    const groupb = notes.filter(note => note.label === 'b);
+    const noGroup = notes.filter(note => note.label !== 'a' && note.label !== 'b'); 
+        
+    players.forEach(playerState => {
+    	const hash = playerState.get('hash');
+    	if (hash === 'a') {
+    		playerState.set({ notes: groupa, startSyncTime: syncTime });
+    	} else if (hash === 'b') {
+    		playerState.set({ notes: groupb, startSyncTime: syncTime });
+    	} else {
+    		playerState.set({ notes: noGroup, startSyncTime: syncTime });
+    	}
+    });
+  }
+}
+```
+
+This should work. Try to open two clients with different hash in your browser (using the following adresses : [127.0.0.1:8000/#a](127.0.0.1:8000/#a) and [127.0.0.1:8000/#b](127.0.0.1:8000/#b)). First note should be sent to the former and second note to the latter.
+
+
 ## Setting syncTime
 
 When the server receives a note at time `t` (over the synchronized clock), the `syncTime` provided to the dispatch strategy is set to `t + offsetSyncTime` where `offsetSyncTime` is an internal variable which is made to guarantee that the process of distribution of notes and reception by all the devices is complete **before** `syncTime`.   
