@@ -59,7 +59,7 @@ For example if you connect to _Koryphaios_ using the following URL `10.10.0.1/#h
 
 In this example we will create a new dispatch strategy that routes notes with frequencies lower than 200Hz to specific devices. This could prove useful if you want to route those notes to devices connected to better speakers than those found on most of your audience's smartphones.
 
-Start by opening the Koryphaios controller in your web browser [127.0.0.1:8000/controller](127.0.0.1:8000/controller).
+Start by opening the Koryphaios controller in your web browser [http://127.0.0.1:8000/controller](http://127.0.0.1:8000/controller).
 Let's focus on the 'dispatch strategies' section and create a new script named 'low-freqs'.
 
 <figure>
@@ -100,7 +100,7 @@ function getDispatchStrategy() {
 }
 ```
 
-This should suffice. Now open two pages in your browser, one with the URL [127.0.0.1:8000](127.0.0.1:8000) and another with the URL [127.0.0.1:8000/#lowfreqs](127.0.0.1:8000/#lowfreqs). Don't forget to switch to the `low-freqs` dispatch strategy in your controller. You should notice that low notes are sent to the latter client while higher notes are sent to the former.
+This should suffice. Now open two pages in your browser, one with the URL [http://127.0.0.1:8000](http://127.0.0.1:8000) and another with the URL [http://127.0.0.1:8000/#lowfreqs](http://127.0.0.1:8000/#lowfreqs). Don't forget to switch to the `low-freqs` dispatch strategy in your controller. You should notice that low notes are sent to the latter client while higher notes are sent to the former.
 
 ## Example : using bach's slots to route specific notes
 
@@ -128,10 +128,10 @@ dictkeys frequency detune velocity duration envelope label
 
 Enter 'a' in your first note's 9th slot, and 'b' in your second note's 9th slot.
 
-Now when playing the notes, its dictionary sent to the server should contain a 'label' key and the text contained in the 9th slot as the value attached to that key. We now just need to create a new dispatch strategy that will dispatch notes with the 'a' label to players with the 'a' hash and notes with the 'b' label to players with the 'b' hash.
+Now when playing the notes, the dictionaries sent to the server should contain a 'label' key and its value should be the text contained in the 9th slot. Finally we just need to create a new dispatch strategy that will dispatch notes with the 'a' label to players with the 'a' hash and notes with the 'b' label to players with the 'b' hash.
 
 Open the controller and create a new dispatch strategy named 'groups'.
-Let's filter the notes depending on their label. Don't forget the notes without labels.
+Let's filter the notes depending on their label. Don't forget the notes without labels!
 
 ```
 // script groups
@@ -169,7 +169,7 @@ function getDispatchStrategy() {
 }
 ```
 
-This should work. Try to open two clients with different hash in your browser (using the following adresses : [127.0.0.1:8000/#a](127.0.0.1:8000/#a) and [127.0.0.1:8000/#b](127.0.0.1:8000/#b)). First note should be sent to the former and second note to the latter.
+This should work. Try to open two clients with different hash in your browser (using the following adresses : [http://127.0.0.1:8000/#a](http://127.0.0.1:8000/#a) and [http://127.0.0.1:8000/#b](http://127.0.0.1:8000/#b)). First note should be sent to the former and second note to the latter.
 
 
 ## Setting syncTime
